@@ -37,9 +37,12 @@ if (written.includes("\n") || written.includes("\r")) {
   fail("entry must be a single line");
 }
 if (written.trim() !== written) fail("entry has leading or trailing whitespace");
-if (!/— (one|two|three|four|five) stars\.$/.test(written)) {
-  fail("entry must close with a star rating");
+const rating = written.match(/— (one|two|three|four|five) stars\.$/);
+if (!rating) {
+  fail("entry must close with a star rating of one to five stars");
 }
+const starCount = ["one", "two", "three", "four", "five"].indexOf(rating[1]) + 1;
+if (starCount < 1 || starCount > 5) fail(`star rating ${starCount} is out of range`);
 const sentences = written.match(/[.!?]+(?=\s|$)/g) ?? [];
 if (sentences.length !== 1) fail(`entry has ${sentences.length} sentences, want 1`);
 
